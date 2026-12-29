@@ -6,40 +6,67 @@
 <title>Gemns | CES 2027 Demo Apps</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7f8;color:#112337;font:16px/1.5 system-ui,sans-serif}
-header{background:#112337;color:white;overflow:hidden}
-.wrap,main,footer{width:min(760px,92%);margin:auto}
-.wrap{position:relative;padding:30px 0 58px;isolation:isolate}
-nav,footer,li,.links,.filters{display:flex;align-items:center;gap:10px}
-nav,footer{justify-content:space-between}
-nav img{width:125px;display:block}
-nav span{font-size:13px;font-weight:700;letter-spacing:2px;border-left:3px solid #61cf47;padding-left:10px}
-h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:36px 0 10px;letter-spacing:-.045em}
-p{margin:0;color:#d4dfe8;font-size:15px}
-svg{position:absolute;right:-170px;bottom:-80px;width:500px;z-index:-1;opacity:.65}
-main{position:relative;margin-top:-28px}
-.filters{background:white;padding:6px;border-radius:16px;box-shadow:0 4px 18px #11233712;gap:4px}
-button,a{color:inherit;font:inherit;font-size:14px;font-weight:650}
-button{cursor:pointer;background:white;border:0;flex:1;min-height:44px;border-radius:11px}
-button[aria-pressed=true]{background:#def5d8;color:#195e13}
-ul{padding:0;margin:18px 0;list-style:none}
-li{background:white;border-radius:14px;margin:9px 0;padding:16px;border:1px solid #e1e8ec}
-.num{font:700 15px monospace;background:#edf5f0;color:#31742a;padding:12px;border-radius:10px}
-strong{flex:1;overflow-wrap:anywhere}
-.links a,.pending{font-size:13px;text-align:center;padding:12px;border-radius:9px}
-.links a{background:#112337;color:white;text-decoration:none}
-.links a:hover{background:#265f23}
-.pending{color:#516071;background:#f2f5f7;font-weight:550}
-footer{font-size:13px;color:#506072;padding:6px 0 26px}
-:focus-visible{outline:3px solid #258723;outline-offset:2px}
-@media(max-width:620px){
-.wrap{padding-top:22px}svg{opacity:.3;right:-280px}
-li{padding:12px;gap:9px;flex-wrap:wrap}
-.num{padding:9px}strong{font-size:15px}
-.links:has(:nth-child(2)){width:100%}
-.links>*{flex:1}.links{gap:5px}.links a,.pending{padding:12px 8px}
-button{padding:0 3px;font-size:13px}
+body{margin:0;background:#f3f5f8;color:#112337;font:1rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+header{background:radial-gradient(ellipse at 75% 120%,#164945,transparent 55%),#112337;color:white;overflow:hidden}
+.wrap,main,footer{width:min(660px,91%);margin:auto}
+.wrap{position:relative;padding:20px 0 55px;isolation:isolate}
+nav,nav a,footer div,li,.bar,summary,.choice,button,.action{display:flex;align-items:center;gap:12px}
+nav,.bar{justify-content:space-between}
+nav img{width:118px}
+nav span{font-size:.78rem;font-weight:700;letter-spacing:2px;border-left:3px solid #61cf47;padding-left:10px}
+h1{font-size:clamp(2.1rem,6vw,3rem);line-height:1.1;margin:30px 0 8px;letter-spacing:-.04em}
+p,h2,ul{margin:0}
+header p{color:#d4dfe8;font-size:.96rem}
+.wrap>svg{position:absolute;right:-80px;bottom:-50px;width:360px;z-index:-1;opacity:.72}
+main{position:relative;margin-top:-26px}
+section,details{background:white;border-radius:21px;box-shadow:0 3px 16px #11233709,0 0 0 1px #11233706}
+h2,summary{font-size:1.08rem;letter-spacing:-.02em;font-weight:650}
+.bar,summary{padding:10px 20px}
+.bar{background:#ffffffab;border-radius:21px}
+button,a,summary{font:inherit;color:#176d36;font-weight:600;cursor:pointer}
+button,a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button{background:none;border:none;padding:0;font-size:.94rem}
+button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #3286ff;outline-offset:2px}
+.choice{padding:0 18px 18px}
+.choice button{flex:1;padding:12px 6px;background:#edf6ee;border-radius:14px}
+.choice svg,summary svg{width:25px;height:25px;flex:none}
+ul{padding:0 20px;list-style:none}
+li{border-top:1px solid #e4e9ec;padding:13px 0}
+.tile{display:grid;place-items:center;flex:none;width:48px;height:48px;color:white;border-radius:13px;background:linear-gradient(145deg,var(--c),#112337);box-shadow:inset 0 1px 1px #ffffff55}
+.tile svg{width:30px;height:30px}
+strong{flex:1;overflow-wrap:anywhere;font-weight:600;letter-spacing:-.015em}
+.action,.pending{font-size:.85rem;text-align:center}
+.action{padding:0 15px;border-radius:30px;background:#e7f5e6}
+.pending{color:#596674}
+details{margin:18px 0}
+summary{list-style:none;color:#112337;min-height:64px;font-weight:650}
+summary::-webkit-details-marker{display:none}
+summary svg{color:#238039}
+summary:after{content:"";margin-left:auto;border:solid #74808c;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg)}
+.help{padding:0 20px 18px}
+.help h3{margin:6px 0;font-size:1rem}
+ol{margin:0;padding:0 0 0 22px}
+ol li{display:list-item;padding:8px 0;border:none}
+ol li::marker{color:#187536;font-weight:700}
+.help p,#empty{font-size:.92rem;color:#506072;padding:10px 0}
+#empty{padding:0 20px 20px}
+footer{text-align:center;color:#596674;font-size:.82rem;padding-bottom:30px}
+footer div{justify-content:center;gap:20px}
+footer p{margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:560px){
+.wrap>svg{right:-112px;width:270px;bottom:-12px;opacity:.5}
+header p{max-width:65%}
+.bar,summary{padding:9px 15px}
+ul{padding:0 15px}
+li{gap:10px}
+.tile{width:42px;height:42px}
+.choice{flex-direction:column;align-items:stretch}
+.action{padding:0 10px}
 }
+@media(max-width:350px){li{flex-wrap:wrap}.action,.pending{margin-left:auto}.bar{flex-wrap:wrap}}
 </style>
 <header><div class="wrap">
 <nav><a href="https://gemns.com/"><img src="gemns.png" alt="Gemns"></a><span>CES 2027</span></nav>
@@ -52,53 +79,96 @@ button{padding:0 3px;font-size:13px}
 </g><path d="M241 122l-54 77h33l-12 58 54-80h-34z" fill="#70ec56"/>
 </svg>
 <h1>Demo apps</h1>
-<p id="hint">Choose an app to try at the Gemns booth.</p>
+<p>Explore battery-free technology at CES.</p>
 </div></header>
 <main>
-<div class="filters" role="group" aria-label="Filter by platform">
-<button data-os="all">All platforms</button><button data-os="android">Android</button><button data-os="ios">iPhone / iPad</button>
-</div>
 <noscript>Enable JavaScript to view the app directory.</noscript>
+<section aria-labelledby="heading">
+<div class="bar"><h2 id="heading">Choose your device</h2><button id="change" hidden>Change</button></div>
+<div class="choice">
+<button data-os="android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 18a10 10 0 0 1 20 0z"/><path d="m5 5 4 6m10-6-4 6" stroke="currentColor" stroke-width="1.5"/><g fill="white"><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></g></svg>Android</button>
+<button data-os="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 4h4M10 20h4"/></svg>iPhone or iPad</button>
+</div>
 <ul aria-live="polite"></ul>
+<p id="empty" hidden>No demos are available for this device yet. Ask the Gemns booth team for a walkthrough.</p>
+</section>
+<details>
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg>How to install</summary>
+<div class="help">
+<div id="android">
+<h3>Android</h3>
+<ol>
+<li>Tap <b>Download APK</b> next to the app you want. An APK is an Android installation file.</li>
+<li>When the download finishes, tap <b>Open</b> or find the file in <b>Downloads</b>.</li>
+<li>If Android asks for permission, verify the file with our booth team first. Tap <b>Settings</b>, turn on <b>Allow from this source</b> for the app opening the file, then go back.</li>
+<li>Tap <b>Install</b>, then <b>Open</b>. If you changed the permission, search Settings for <b>Install unknown apps</b>, select the same app and turn the permission off.</li>
+</ol>
+<p>If Play Protect blocks the file, stop and ask our booth team for help.</p>
+</div>
+<div id="ios">
+<h3>iPhone and iPad</h3>
+<ol>
+<li>Install Apple’s TestFlight, then open it and follow the prompts.<br><a href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store ↗</a></li>
+<li>Return to this page and tap <b>Join TestFlight</b> next to your demo. If prompted, open the invitation in TestFlight.</li>
+<li>Tap <b>Accept</b>, then <b>Install</b>. When the download finishes, tap <b>Open</b>.</li>
+</ol>
+<p>If the invitation is full or expired, ask our booth team for help.</p>
+</div>
+<p>Apps marked “Coming soon” aren't available to install yet.</p>
+</div>
+</details>
 </main>
-<footer><span>Gemns™ Energy Harvesting</span><a href="https://gemns.com/">gemns.com ↗</a></footer>
+<footer>
+<div><a href="https://gemns.com/">Gemns</a><a href="mailto:info@gemns.com">Contact us</a><a href="https://gemns.com/privacy-policy/">Privacy policy</a></div>
+<p>© <span id="year"></span> WePower Technologies LLC. All rights reserved.</p>
+</footer>
 <script>
-const apps = [{"name": "Demo App 1"}, {"name": "Demo App 2"}, {"name": "Demo App 3"}, {"name": "Demo App 4"}, {"name": "Demo App 5"}, {"name": "Demo App 6"}, {"name": "Demo App 7"}];
-const controls = document.querySelectorAll('button');
-const list = document.querySelector('ul');
-const labels = {android:'Download APK', ios:'Join TestFlight'};
+const apps = [{"name": "Demo App 1", "android": null}, {"name": "Demo App 2", "android": null}, {"name": "Demo App 3", "android": null}, {"name": "Demo App 4", "android": null}, {"name": "Demo App 5", "ios": null}, {"name": "Demo App 6", "ios": null}, {"name": "Demo App 7", "ios": null}];
+const find = selector => document.querySelector(selector);
+find('#year').textContent = new Date().getFullYear();
+const icons = [
+  ['#42b938','M14 2 5 14h7l-2 8 9-12h-7z'],
+  ['#098fc6','M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2ZM8 15q0 3 3 3'],
+  ['#7763dc','M2 12h5l3-9 4 18 3-9h5'],
+  ['#188f89','M3 10q9-10 18 0M6 14q6-7 12 0M9 18q3-4 6 0M12 21v-1'],
+  ['#407de2','M3 11l9-8 9 8v10h-6v-7H9v7H3z'],
+  ['#bd652c','M12 2v8M6 6a9 9 0 1 0 12 0'],
+  ['#249e63','M3 22 16 9M6 19Q-2 5 21 3q0 21-15 16']
+];
 function render(os){
-  controls.forEach(b => b.setAttribute('aria-pressed', b.dataset.os === os));
-  const platforms = os === 'all' ? Object.keys(labels) : [os];
-  const ready = apps.some(app => platforms.some(p => app[p]));
-  document.querySelector('#hint').textContent = !ready ? 'App downloads are coming soon.' :
-    os === 'ios' ? 'Choose an app to join its beta in TestFlight.' :
-    os === 'android' ? 'Choose an app to download its Android APK.' :
-    'Choose an Android APK or an iOS TestFlight invite.';
+  find('.choice').hidden = !!os;
+  find('#change').hidden = !os;
+  find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android apps';
+  find('#ios').hidden = !!os && os!=='ios';
+  find('#android').hidden = !!os && os!=='android';
+  const list = find('ul');
   list.replaceChildren();
-  apps.forEach((app,i) => {
-    const row = document.createElement('li');
-    row.innerHTML = '<span class="num"></span><strong></strong><div class="links"></div>';
-    row.firstChild.textContent = String(i+1).padStart(2,'0');
-    row.children[1].textContent = app.name;
-    for(const p of platforms){
-      const item = document.createElement(app[p] ? 'a' : 'span');
-      if(app[p]){
-        item.href = app[p];
-        item.textContent = labels[p];
-        item.setAttribute('aria-label',labels[p]+' for '+app.name);
-      }else{
-        item.className = 'pending';
-        item.textContent = (os==='all' ? (p==='ios'?'iOS':'Android')+' · ' : '')+'Coming soon';
-      }
-      row.lastChild.append(item);
+  apps.forEach((app,i)=>{
+    if(!os || !Object.prototype.hasOwnProperty.call(app,os)) return;
+    const row=document.createElement('li');
+    const [color,path]=icons[i%icons.length];
+    row.style.setProperty('--c',color);
+    row.innerHTML='<span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg></span><strong></strong>';
+    row.children[1].textContent=app.name;
+    const item=document.createElement(app[os]?'a':'span');
+    if(app[os]){
+      item.href=app[os];
+      item.className='action';
+      item.textContent=os==='ios'?'Join TestFlight':'Download APK';
+      item.setAttribute('aria-label',item.textContent+' for '+app.name);
+    }else{
+      item.className='pending';
+      item.textContent='Coming soon';
     }
+    row.append(item);
     list.append(row);
   });
+  find('#empty').hidden=!os || list.childElementCount>0;
 }
-controls.forEach(b => b.onclick = () => render(b.dataset.os));
-const ua = navigator.userAgent;
-const apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-render(/Android/i.test(ua) ? 'android' : apple ? 'ios' : 'all');
+find('#change').onclick=()=>{render(null);find('[data-os]').focus()};
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{render(b.dataset.os);find('#change').focus()});
+const ua=navigator.userAgent;
+const apple=/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+render(/Android/i.test(ua) || navigator.userAgentData?.platform==='Android' ? 'android' : apple ? 'ios' : null);
 </script>
 </html>
