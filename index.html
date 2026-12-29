@@ -98,7 +98,8 @@ li{gap:10px}
 <div id="android">
 <h3>Android</h3>
 <ol>
-<li>Tap <b>Download APK</b> next to the app you want. An APK is an Android installation file.</li>
+<li>Tap <b>Download APK</b> next to the app you want. Google Drive will open the Android installation file.</li>
+<li>Google Drive may say the file is too large to scan. Check the file name with the Gemns booth team before downloading. If unsure, stop and ask for help.</li>
 <li>When the download finishes, tap <b>Open</b> or find the file in <b>Downloads</b>.</li>
 <li>If Android asks for permission, verify the file with our booth team first. Tap <b>Settings</b>, turn on <b>Allow from this source</b> for the app opening the file, then go back.</li>
 <li>Tap <b>Install</b>, then <b>Open</b>. If you changed the permission, search Settings for <b>Install unknown apps</b>, select the same app and turn the permission off.</li>
@@ -123,7 +124,7 @@ li{gap:10px}
 <p>© <span id="year"></span> WePower Technologies LLC. All rights reserved.</p>
 </footer>
 <script>
-const apps = [{"name": "Demo App 1", "android": null}, {"name": "Demo App 2", "android": null}, {"name": "Demo App 3", "android": null}, {"name": "Demo App 4", "android": null}, {"name": "Demo App 5", "ios": null}, {"name": "Demo App 6", "ios": null}, {"name": "Demo App 7", "ios": null}];
+const apps = [{"name": "DDoor D", "android": "https://drive.google.com/uc?export=download&id=1DUFNypdwBVRPYhb5WVggYN2cBFXeQRpZ"}, {"name": "Gemns - Leak Sensor D", "android": "https://drive.google.com/uc?export=download&id=16sthyFts-wVcDCP9h4KZ_BJOyxFx_6oW"}, {"name": "Gemns - PBSW D", "android": "https://drive.google.com/uc?export=download&id=1ZKloOFREs06a6LRcJMIx5QlxyTLfkvXF"}, {"name": "Gemns Bulb D", "android": "https://drive.google.com/uc?export=download&id=1IJlFV6ardOeaTMsEzLVjp89DLzBAGn38"}, {"name": "SDoor D", "android": "https://drive.google.com/uc?export=download&id=1lfbOwVbJZ9G2yjcTYSqMpGKtLF58QDm0"}, {"name": "Demo App 5", "ios": null}, {"name": "Demo App 6", "ios": null}, {"name": "Demo App 7", "ios": null}];
 const find = selector => document.querySelector(selector);
 find('#year').textContent = new Date().getFullYear();
 const icons = [
@@ -138,7 +139,7 @@ const icons = [
 function render(os){
   find('.choice').hidden = !!os;
   find('#change').hidden = !os;
-  find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android apps';
+  find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android dongle apps';
   find('#ios').hidden = !!os && os!=='ios';
   find('#android').hidden = !!os && os!=='android';
   const list = find('ul');
@@ -146,7 +147,7 @@ function render(os){
   apps.forEach((app,i)=>{
     if(!os || !Object.prototype.hasOwnProperty.call(app,os)) return;
     const row=document.createElement('li');
-    const [color,path]=icons[i%icons.length];
+    const [color,path]=icons[[4,1,5,0,4,4,5,6][i] ?? i%icons.length];
     row.style.setProperty('--c',color);
     row.innerHTML='<span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg></span><strong></strong>';
     row.children[1].textContent=app.name;
