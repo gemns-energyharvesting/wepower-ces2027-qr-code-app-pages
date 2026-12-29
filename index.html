@@ -97,6 +97,7 @@ li{gap:10px}
 <div class="help">
 <div id="android">
 <h3>Android</h3>
+<p>ND means no dongle is needed.</p>
 <ol>
 <li>Tap <b>Download APK</b> next to the app you want. The installation file downloads directly from GitHub.</li>
 <li>If your browser asks you to confirm the download, check the file name with the Gemns booth team. Stop if you see a security alert.</li>
@@ -124,7 +125,7 @@ li{gap:10px}
 <p>© <span id="year"></span> WePower Technologies LLC. All rights reserved.</p>
 </footer>
 <script>
-const apps = [{"name": "DDoor D", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-1/DDoor-D.apk"}, {"name": "Gemns - Leak Sensor D", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-1/Gemns-Leak-Sensor-D.apk"}, {"name": "Gemns - PBSW D", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-1/Gemns-PBSW-D.apk"}, {"name": "Gemns Bulb D", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-1/Gemns-Bulb-D.apk"}, {"name": "SDoor D", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-1/SDoor-D.apk"}, {"name": "Demo App 5", "ios": null}, {"name": "Demo App 6", "ios": null}, {"name": "Demo App 7", "ios": null}];
+const apps = [{"name": "DDoor ND", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-nd-1/DDoor-ND.apk"}, {"name": "Gemns - Leak Sensor ND", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-nd-1/Gemns-Leak-Sensor-ND.apk"}, {"name": "Gemns - PBSW ND", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-nd-1/Gemns-PBSW-ND.apk"}, {"name": "Gemns Bulb ND", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-nd-1/Gemns-Bulb-ND.apk"}, {"name": "SDoor ND", "android": "https://github.com/gemns-energyharvesting/wepower-ces2027-qr-code-app-pages/releases/download/ces2027-android-nd-1/SDoor-ND.apk"}, {"name": "Demo App 5", "ios": null}, {"name": "Demo App 6", "ios": null}, {"name": "Demo App 7", "ios": null}];
 const find = selector => document.querySelector(selector);
 find('#year').textContent = new Date().getFullYear();
 const icons = [
@@ -139,7 +140,7 @@ const icons = [
 function render(os){
   find('.choice').hidden = !!os;
   find('#change').hidden = !os;
-  find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android dongle apps';
+  find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android apps';
   find('#ios').hidden = !!os && os!=='ios';
   find('#android').hidden = !!os && os!=='android';
   const list = find('ul');
