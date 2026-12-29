@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112337">
+<title>Gemns | CES 2027 Demo Apps</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#112337;font:16px/1.5 system-ui,sans-serif}
+header{background:#112337;color:white;overflow:hidden}
+.wrap,main,footer{width:min(760px,92%);margin:auto}
+.wrap{position:relative;padding:30px 0 58px;isolation:isolate}
+nav,footer,li,.links,.filters{display:flex;align-items:center;gap:10px}
+nav,footer{justify-content:space-between}
+nav img{width:125px;display:block}
+nav span{font-size:13px;font-weight:700;letter-spacing:2px;border-left:3px solid #61cf47;padding-left:10px}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:36px 0 10px;letter-spacing:-.045em}
+p{margin:0;color:#d4dfe8;font-size:15px}
+svg{position:absolute;right:-170px;bottom:-80px;width:500px;z-index:-1;opacity:.65}
+main{position:relative;margin-top:-28px}
+.filters{background:white;padding:6px;border-radius:16px;box-shadow:0 4px 18px #11233712;gap:4px}
+button,a{color:inherit;font:inherit;font-size:14px;font-weight:650}
+button{cursor:pointer;background:white;border:0;flex:1;min-height:44px;border-radius:11px}
+button[aria-pressed=true]{background:#def5d8;color:#195e13}
+ul{padding:0;margin:18px 0;list-style:none}
+li{background:white;border-radius:14px;margin:9px 0;padding:16px;border:1px solid #e1e8ec}
+.num{font:700 15px monospace;background:#edf5f0;color:#31742a;padding:12px;border-radius:10px}
+strong{flex:1;overflow-wrap:anywhere}
+.links a,.pending{font-size:13px;text-align:center;padding:12px;border-radius:9px}
+.links a{background:#112337;color:white;text-decoration:none}
+.links a:hover{background:#265f23}
+.pending{color:#516071;background:#f2f5f7;font-weight:550}
+footer{font-size:13px;color:#506072;padding:6px 0 26px}
+:focus-visible{outline:3px solid #258723;outline-offset:2px}
+@media(max-width:620px){
+.wrap{padding-top:22px}svg{opacity:.3;right:-280px}
+li{padding:12px;gap:9px;flex-wrap:wrap}
+.num{padding:9px}strong{font-size:15px}
+.links:has(:nth-child(2)){width:100%}
+.links>*{flex:1}.links{gap:5px}.links a,.pending{padding:12px 8px}
+button{padding:0 3px;font-size:13px}
+}
+</style>
+<header><div class="wrap">
+<nav><a href="https://gemns.com/"><img src="gemns.png" alt="Gemns"></a><span>CES 2027</span></nav>
+<svg viewBox="0 0 500 360" aria-hidden="true" fill="none" stroke="#66da50">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#66da50" stroke="none"/></pattern></defs>
+<circle cx="225" cy="190" r="164" fill="url(#dots)" stroke="none"/>
+<g transform="translate(225 190) rotate(-32)">
+<ellipse rx="210" ry="65"/><ellipse rx="195" ry="80"/><ellipse rx="180" ry="95"/><ellipse rx="165" ry="110"/><ellipse rx="150" ry="125"/>
+<circle cx="210" r="5" fill="#adff83"/><circle cy="-95" r="4" fill="#adff83"/>
+</g><path d="M241 122l-54 77h33l-12 58 54-80h-34z" fill="#70ec56"/>
+</svg>
+<h1>Demo apps</h1>
+<p id="hint">Choose an app to try at the Gemns booth.</p>
+</div></header>
+<main>
+<div class="filters" role="group" aria-label="Filter by platform">
+<button data-os="all">All platforms</button><button data-os="android">Android</button><button data-os="ios">iPhone / iPad</button>
+</div>
+<noscript>Enable JavaScript to view the app directory.</noscript>
+<ul aria-live="polite"></ul>
+</main>
+<footer><span>Gemns™ Energy Harvesting</span><a href="https://gemns.com/">gemns.com ↗</a></footer>
+<script>
+const apps = [{"name": "Demo App 1"}, {"name": "Demo App 2"}, {"name": "Demo App 3"}, {"name": "Demo App 4"}, {"name": "Demo App 5"}, {"name": "Demo App 6"}, {"name": "Demo App 7"}];
+const controls = document.querySelectorAll('button');
+const list = document.querySelector('ul');
+const labels = {android:'Download APK', ios:'Join TestFlight'};
+function render(os){
+  controls.forEach(b => b.setAttribute('aria-pressed', b.dataset.os === os));
+  const platforms = os === 'all' ? Object.keys(labels) : [os];
+  const ready = apps.some(app => platforms.some(p => app[p]));
+  document.querySelector('#hint').textContent = !ready ? 'App downloads are coming soon.' :
+    os === 'ios' ? 'Choose an app to join its beta in TestFlight.' :
+    os === 'android' ? 'Choose an app to download its Android APK.' :
+    'Choose an Android APK or an iOS TestFlight invite.';
+  list.replaceChildren();
+  apps.forEach((app,i) => {
+    const row = document.createElement('li');
+    row.innerHTML = '<span class="num"></span><strong></strong><div class="links"></div>';
+    row.firstChild.textContent = String(i+1).padStart(2,'0');
+    row.children[1].textContent = app.name;
+    for(const p of platforms){
+      const item = document.createElement(app[p] ? 'a' : 'span');
+      if(app[p]){
+        item.href = app[p];
+        item.textContent = labels[p];
+        item.setAttribute('aria-label',labels[p]+' for '+app.name);
+      }else{
+        item.className = 'pending';
+        item.textContent = (os==='all' ? (p==='ios'?'iOS':'Android')+' · ' : '')+'Coming soon';
+      }
+      row.lastChild.append(item);
+    }
+    list.append(row);
+  });
+}
+controls.forEach(b => b.onclick = () => render(b.dataset.os));
+const ua = navigator.userAgent;
+const apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+render(/Android/i.test(ua) ? 'android' : apple ? 'ios' : 'all');
+</script>
+</html>
