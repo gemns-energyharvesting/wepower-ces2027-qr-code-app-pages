@@ -51,7 +51,7 @@ ol{margin:0;padding:0 0 0 22px}
 ol li{display:list-item;padding:8px 0;border:none}
 ol li::marker{color:#187536;font-weight:700}
 .help p,#empty{font-size:.92rem;color:#506072;padding:10px 0}
-#empty{padding:0 20px 20px}
+#empty{padding:0 20px 20px;margin-bottom:18px}
 footer{text-align:center;color:#596674;font-size:.82rem;padding-bottom:30px}
 footer div{justify-content:center;gap:20px}
 footer p{margin:4px 0}
@@ -90,9 +90,9 @@ li{gap:10px}
 <button data-os="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 4h4M10 20h4"/></svg>iPhone or iPad</button>
 </div>
 <ul aria-live="polite"></ul>
-<p id="empty" hidden>No demos are available for this device yet. Ask the Gemns booth team for a walkthrough.</p>
+<p id="empty" role="status" hidden>No demos are available for this device yet. Ask the Gemns booth team for a walkthrough.</p>
 </section>
-<details>
+<details hidden>
 <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg>How to install</summary>
 <div class="help">
 <div id="android">
@@ -107,7 +107,7 @@ li{gap:10px}
 </ol>
 <p>If Play Protect blocks the file, stop and ask our booth team for help.</p>
 </div>
-<div id="ios">
+<div id="ios" hidden>
 <h3>iPhone and iPad</h3>
 <ol>
 <li>Install Apple’s TestFlight, then open it and follow the prompts.<br><a href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store ↗</a></li>
@@ -137,16 +137,22 @@ const icons = [
   ['#bd652c','M12 2v8M6 6a9 9 0 1 0 12 0'],
   ['#249e63','M3 22 16 9M6 19Q-2 5 21 3q0 21-15 16']
 ];
+// Only set ios after verifying the public invitation with a new external tester.
+const hasInvite = app => typeof app.ios === 'string' &&
+  /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9_-]+\/?(?:[?#]\S*)?$/.test(app.ios);
+const iosReady = apps.some(hasInvite);
 function render(os){
   find('.choice').hidden = !!os;
   find('#change').hidden = !os;
   find('#heading').textContent = !os ? 'Choose your device' : os==='ios' ? 'iPhone & iPad apps' : 'Android apps';
-  find('#ios').hidden = !!os && os!=='ios';
+  find('#ios').hidden = !iosReady || os==='android';
+  find('details').hidden = os==='ios' && !iosReady;
   find('#android').hidden = !!os && os!=='android';
   const list = find('ul');
   list.replaceChildren();
   apps.forEach((app,i)=>{
     if(!os || !Object.prototype.hasOwnProperty.call(app,os)) return;
+    if(os==='ios' && !hasInvite(app)) return;
     const row=document.createElement('li');
     const [color,path]=icons[[4,1,5,0,4,4,5,6][i] ?? i%icons.length];
     row.style.setProperty('--c',color);
